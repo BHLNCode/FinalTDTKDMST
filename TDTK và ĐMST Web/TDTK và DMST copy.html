@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thương hiệu duakhongcangtoidavui</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a1a1a;
+            --accent-color: #ffee00;
+            --color-scroll: #888888;
+            --footer-color: #FFFFFF;
+            --accent-hover: #e0bc7a;
+            --bg-light: #fdfdfd;
+            --bg-contact: #f8f8f8; 
+            --text-dark: #222;
+            --text-muted: #666;
+            --text-light: #fff;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --shadow-subtle: 0 20px 50px rgba(0,0,0,0.05);
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--color-scroll); border-radius: 10px; }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.8;
+            color: var(--text-dark);
+            background-color: #fff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li { margin-left: 35px; }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: var(--transition);
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active-link::after { width: 100%; }
+        .nav-links a:hover, .nav-links a.active-link { color: var(--accent-color); }
+
+        /* --- Global Sections --- */
+        section { 
+            padding: 140px 12% 100px 12%; 
+            display: none; 
+            min-height: 100vh;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        section.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            text-transform: capitalize;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+
+        /* --- Câu chuyện Section (Đã chỉnh sửa) --- */
+        #story {
+            display: none;
+            background: var(--bg-light);
+            text-align: center;
+        }
+        
+        #story.active { 
+            display: flex; 
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #story .product-card {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        #story .product-card img {
+            height: 450px; /* Điều chỉnh độ cao ảnh story cho cân đối */
+        }
+
+        /* --- Về chúng tôi section --- */
+        #about { background: var(--bg-light); }
+        .about-content { display: flex; align-items: center; gap: 80px; }
+        .about-img { flex: 1; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+        .about-img img { width: 100%; display: block; transition: transform 0.8s ease; }
+        .about-img:hover img { transform: scale(1.08); }
+        .about-text { flex: 1.2; }
+
+        /* --- Làm rõ ô quy trình section --- */
+        .process-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        .process-item {
+            text-align: center;
+            padding: 50px 30px;
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12), 0 0 15px rgba(255, 238, 0, 0.05);
+            transition: var(--transition);
+            position: relative;
+            flex: 0 1 280px;
+            cursor: pointer;
+        }
+        .process-item:hover { 
+            border-color: var(--accent-color); 
+            transform: translateY(-15px); 
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.18), 0 0 35px rgba(255, 238, 0, 0.4);
+        }
+        .process-number { 
+            font-size: 3.5rem; 
+            font-weight: 700; 
+            color: rgba(246, 165, 14, 0.481);
+            margin-bottom: 15px; 
+            font-family: 'Playfair Display', serif;
+        }
+        .process-item h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+
+        .process-desc {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0;
+            opacity: 0;
+            line-height: 1.6;
+        }
+
+        .process-item.active-desc .process-desc {
+            max-height: 200px;
+            margin-top: 20px;
+            opacity: 1;
+        }
+
+        /* --- Sản phẩm section --- */
+        #products { background: var(--bg-light); }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .product-card { 
+            background: #fff; 
+            border-radius: 20px; 
+            overflow: hidden; 
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1); 
+            transition: var(--transition); 
+            cursor: pointer;
+        }
+        .product-card:hover { 
+            transform: translateY(-10px); 
+            border-color: var(--accent-color); 
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2), 0 0 30px rgba(255, 238, 0, 0.3);
+        }
+        .product-card img { 
+            width: 100%; 
+            height: 500px; 
+            object-fit: cover; 
+        }
+        .product-info { padding: 30px; text-align: center; }
+        .product-info h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; }
+        .price { color: var(--accent-color); font-weight: 700; font-size: 1.2rem; }
+
+        /* --- TRANG CHI TIẾT SẢN PHẨM --- */
+        #product-detail-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            z-index: 4000;
+            display: none;
+            overflow-y: auto;
+            padding: 100px 10%;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(1.05); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .detail-container {
+            display: flex;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .detail-gallery {
+            flex: 1;
+        }
+
+        .main-img-container {
+            width: 100%;
+            height: 600px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .main-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s ease;
+        }
+
+        .thumb-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .thumb-item {
+            aspect-ratio: 1/1;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .thumb-item:hover, .thumb-item.active {
+            border-color: var(--accent-color);
+        }
+
+        .thumb-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .detail-info {
+            flex: 1;
+            padding-top: 20px;
+        }
+
+        .detail-info h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .detail-price {
+            font-size: 2rem;
+            color: var(--accent-color);
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .detail-desc {
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 20px;
+        }
+
+        .option-group {
+            margin-bottom: 30px;
+        }
+
+        .option-label {
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 15px;
+        }
+
+        .size-btn {
+            padding: 10px 25px;
+            border: 1px solid #ddd;
+            background: #fff;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .size-btn:hover, .size-btn.active {
+            background: var(--primary-color);
+            color: #fff;
+            border-color: var(--primary-color);
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid #ddd;
+            width: fit-content;
+            padding: 5px 15px;
+            border-radius: 50px;
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0 10px;
+        }
+
+        #qty-value {
+            font-weight: 700;
+            width: 30px;
+            text-align: center;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .buy-now-btn {
+            flex: 2;
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 20px;
+            border-radius: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .buy-now-btn:hover {
+            background: var(--accent-color);
+            color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .close-detail {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            font-size: 3rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-detail:hover { color: var(--accent-color); transform: rotate(90deg); }
+
+        /* --- Liên hệ section --- */
+        #contact { background: var(--bg-contact); }
+        .contact-wrapper {
+            display: flex;
+            gap: 60px;
+            background: #ffffff;
+            padding: 50px;
+            border-radius: 30px;
+            border: 1px solid rgba(0, 0, 0, 0.08); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03), 0 30px 60px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .contact-form { flex: 1.5; }
+        .contact-info { 
+            flex: 1; 
+            background: var(--primary-color); 
+            color: #fff; 
+            padding: 50px; 
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: inset 0 0 20px rgba(255,255,255,0.05);
+        }
+        
+        .form-group { margin-bottom: 25px; }
+        input, textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid #e8e8e8;
+            background: #fafafa;
+            border-radius: 12px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.05);
+        }
+
+        button.send-btn {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 2px;
+            transition: var(--transition);
+            width: 100%;
+        }
+        button.send-btn:hover { background: var(--accent-color); transform: translateY(-2px); }
+
+        footer { background: var(--primary-color); color: var(--footer-color); text-align: center; padding: 50px 20px; font-size: 0.85rem; }
+
+        /* --- Chatbot AI --- */
+        #ai-chat-wrapper { position: fixed; bottom: 40px; right: 40px; z-index: 2000; }
+        #chat-trigger { width: 65px; height: 65px; border-radius: 50%; background: var(--accent-color); color: white; border: none; cursor: pointer; box-shadow: 0 10px 25px rgba(197, 160, 89, 0.4); font-size: 28px; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+        #chat-window { position: absolute; bottom: 85px; right: 0; width: 380px; height: 550px; background: white; border-radius: 25px; box-shadow: 0 15px 50px rgba(0,0,0,0.2); display: none; flex-direction: column; overflow: hidden; border: 1px solid rgba(0,0,0,0.05); animation: slideUp 0.4s ease; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .chat-header { background: var(--primary-color); color: var(--accent-color); padding: 20px 25px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+        #chat-messages { flex: 1; padding: 25px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; background: #f9f9f9; }
+        .message { max-width: 85%; padding: 12px 18px; border-radius: 18px; font-size: 0.9rem; }
+        .message.ai { align-self: flex-start; background: white; color: #000; } 
+        .message.user { align-self: flex-end; background: var(--accent-color); color: #000; } 
+        .chat-input-area { padding: 20px; background: white; border-top: 1px solid #eee; display: flex; gap: 12px; }
+        .chat-input-area input { flex: 1; padding: 12px 20px; background: #f5f5f5; border: none; border-radius: 25px; color: #000; }
+        .chat-input-area button { background: var(--primary-color); color: white; border: none; border-radius: 50%; width: 45px; height: 45px; cursor: pointer; }
+
+        /* --- HIỆU ỨNG CÂU CHUYỆN --- */
+        #story-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--primary-color); z-index: 5000; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 50px 15%; color: white; text-align: center;
+        }
+        #story-text-container { font-family: 'Playfair Display', serif; font-size: 1.8rem; line-height: 1.8; max-width: 900px; margin-bottom: 50px; }
+        .word-span { display: inline-block; opacity: 0; transform: translateY(10px); transition: all 0.3s ease; margin-right: 8px; }
+        .word-span.show { opacity: 1; transform: translateY(0); }
+        .back-story-btn { background: transparent; color: var(--accent-color); border: 2px solid var(--accent-color); padding: 12px 35px; border-radius: 30px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; transition: var(--transition); }
+        .back-story-btn:hover { background: var(--accent-color); color: var(--primary-color); }
+
+        @media (max-width: 768px) {
+            nav { padding: 15px 30px; }
+            .nav-links { display: none; }
+            .about-content { flex-direction: column; }
+            .contact-wrapper { flex-direction: column; padding: 25px; }
+            #chat-window { width: 320px; right: -20px; }
+            .detail-container { flex-direction: column; }
+            .main-img-container { height: 350px; }
+            #product-detail-overlay { padding: 60px 5%; }
+            .detail-info h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo" onclick="showSection('story')">duakhongcangtoidavui</div>
+        <ul class="nav-links">
+            <li><a href="#story" onclick="showSection('story')" class="active-link"><strong>Câu chuyện</strong></a></li>
+            <li><a href="#about" onclick="showSection('about')"><strong>Về chúng mình</strong></a></li>
+            <li><a href="#process" onclick="showSection('process')"><strong>Quy trình</strong></a></li>
+            <li><a href="#products" onclick="showSection('products')"><strong>Sản phẩm</strong></a></li>
+            <li><a href="#contact" onclick="showSection('contact')"><strong>Liên hệ</strong></a></li>
+        </ul>
+    </nav>
+
+    <!-- MỤC CÂU CHUYỆN ĐÃ CHỈNH SỬA THEO CARD -->
+    <section id="story" class="active">
+        <div class="section-title">
+            <h2>Câu chuyện của chúng mình</h2>
+        </div>
+        <div class="product-card" onclick="showStoryText()">
+            <img src="Nhiên (Câu chuyện).jpg" alt="Câu chuyện duakhongcangtoidavui">
+            <div class="product-info">
+                <h3>duakhongcangtoidavui</h3>
+                <p>Hương vị thiên nhiên - Ấm lòng an yên</p>
+                <p class="price">Khám phá ngay</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="story-overlay">
+        <div id="story-text-container"></div>
+        <button class="back-story-btn" onclick="closeStoryOverlay()">Quay về trang chủ</button>
+    </div>
+
+    <!-- TRANG CHI TIẾT SẢN PHẨM (OVERLAY) -->
+    <div id="product-detail-overlay">
+        <span class="close-detail" onclick="closeProductDetail()">&times;</span>
+        <div class="detail-container">
+            <div class="detail-gallery">
+                <div class="main-img-container" id="main-detail-img-box">
+                    <img src="" alt="Main" id="main-detail-img">
+                </div>
+                <div class="thumb-grid" id="thumb-detail-grid">
+                    <!-- Ảnh thumb sẽ được thêm bằng JS -->
+                </div>
+            </div>
+            <div class="detail-info">
+                <h1 id="detail-title">Tên Sản Phẩm</h1>
+                <div class="detail-price" id="detail-price">75.000 VNĐ</div>
+                <p class="detail-desc" id="detail-desc">Mô tả sản phẩm sẽ hiện ở đây để khách hàng hiểu rõ hơn về giá trị cảm xúc mà mùi hương mang lại.</p>
+                
+                <div class="option-group">
+                    <span class="option-label">Chọn Size:</span>
+                    <div class="size-options">
+                        <button class="size-btn active" onclick="selectSize(this)">Nhỏ (S)</button>
+                        <button class="size-btn" onclick="selectSize(this)">Vừa (M)</button>
+                        <button class="size-btn" onclick="selectSize(this)">Lớn (L)</button>
+                    </div>
+                </div>
+
+                <div class="option-group">
+                    <span class="option-label">Số lượng:</span>
+                    <div class="quantity-control">
+                        <button class="qty-btn" onclick="changeQty(-1)">-</button>
+                        <span id="qty-value">1</span>
+                        <button class="qty-btn" onclick="changeQty(1)">+</button>
+                    </div>
+                </div>
+
+                <div class="action-btns">
+                    <button class="buy-now-btn" onclick="alert('Đã thêm vào giỏ hàng thành công!')">Mua ngay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="about">
+        <div class="about-content">
+            <div class="about-img">
+                <img src="Nhiên (Về chúng tôi).jpg" alt="Team">
+            </div>
+            <div class="about-text" style="text-align: center;">
+                <div class="section-title" style="text-align: center; margin-bottom: 30px;">
+                    <h2>Về chúng mình</h2>
+                </div>
+                <p>Nhóm <strong>duakhongcangtoidavui</strong> bao gồm: Team Page (Vĩnh An), Team Product (Duy, Khánh Hoàng, Đông, Hải, Công), Team Web (Bảo Hoàng), Team Project (Hưng, Hiển, Bảo).</p>
+                <br>
+                <p>Dù là sinh viên FTU nhưng chúng mình đều là những thành viên có đam đam mê trong ngành kỹ thuật và mong muốn đạt được những thành tựu trong tương lai, mang lại giá trị cảm xúc qua từng mùi hương của cây nến thơm.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="process">
+        <div class="section-title">
+            <h2>Quy Trình Tiến Hành</h2>
+        </div>
+        <div class="process-container">
+            <div class="process-item" onclick="toggleProcess(this)">
+                <div class="process-number">01</div>
+                <h3>Thấu cảm</h3>
+                <p>(Empathize)</p>
+                <div class="process-desc">
+                    Lắng nghe những câu chuyện và cảm xúc của mọi người để tìm ra nguồn cảm hứng thực tế nhất cho từng mùi hương nến.
+                </div>
+            </div>
+            <div class="process-item" onclick="toggleProcess(this)">
+                <div class="process-number">02</div>
+                <h3>Xác định</h3>
+                <p>(Define)</p>
+                <div class="process-desc">
+                    Tổng hợp các vấn đề tâm lý, căng thẳng thường gặp để xác định những nhóm cảm xúc mục tiêu cần được xoa dịu.
+                </div>
+            </div>
+            <div class="process-item" onclick="toggleProcess(this)">
+                <div class="process-number">03</div>
+                <h3>Tạo ý tưởng</h3>
+                <p>(Ideate)</p>
+                <div class="process-desc">
+                    Sáng tạo và kết hợp các loại tinh dầu tự nhiên để tạo ra những công thức mùi hương độc bản, mang tính "chữa lành".
+                </div>
+            </div>
+            <div class="process-item" onclick="toggleProcess(this)">
+                <div class="process-number">04</div>
+                <h3>Trực quan hóa</h3>
+                <p>(Prototype)</p>
+                <div class="process-desc">
+                    Chế tác các mẫu nến thử nghiệm, lựa chọn chất liệu chậu và bấc nến phù hợp để đảm bảo chất lượng tỏa hương tốt nhất.
+                </div>
+            </div>
+            <div class="process-item" onclick="toggleProcess(this)">
+                <div class="process-number">05</div>
+                <h3>Kiểm tra</h3>
+                <p>(Test)</p>
+                <div class="process-desc">
+                    Đưa sản phẩm đến tay người dùng dùng thử, nhận phản hồi và tinh chỉnh để mang lại trải nghiệm cảm xúc hoàn hảo nhất.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products">
+        <div class="section-title">
+            <h2>Sản Phẩm Nổi Bật</h2>
+        </div>
+        <div class="product-grid">
+            <div class="product-card" onclick="openProduct('que')">
+                <img src="Image.png" alt="Quế">
+                <div class="product-info">
+                    <h3>Quế</h3>
+                    <p>("Quế" nhân phù trợ)</p>
+                    <p class="price">75.000 VNĐ</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="openProduct('cam')">
+                <img src="Image (4).png" alt="Cam">
+                <div class="product-info">
+                    <h3>Cam</h3>
+                    <p>("Cam" kết tỉnh)</p>
+                    <p class="price">75.000 VNĐ</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="openProduct('sa')">
+                <img src="Image (2).png" alt="Sả">
+                <div class="product-info">
+                    <h3>Sả</h3>
+                    <p>("Sả" stress)</p>
+                    <p class="price">75.000 VNĐ</p>
+                </div>
+            </div>
+            <div class="product-card" onclick="openProduct('thong')">
+                <img src="Image (1).png" alt="Thông">
+                <div class="product-info">
+                    <h3>Thông</h3>
+                    <p>("Thông" thoáng đầu óc)</p>
+                    <p class="price">75.000 VNĐ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-title">
+            <h2>Liên Hệ</h2>
+        </div>
+        <div class="contact-wrapper">
+            <form class="contact-form">
+                <div class="form-group">
+                    <input type="text" placeholder="Họ và tên của bạn" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email liên hệ" required>
+                </div>
+                <div class="form-group">
+                    <textarea rows="5" placeholder="Chia sẻ suy nghĩ của bạn với chúng tôi..."></textarea>
+                </div>
+                <button type="submit" class="send-btn">Gửi yêu cầu ngay</button>
+            </form>
+            <div class="contact-info">
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--accent-color);">Kết nối</h3>
+                <br>
+                <p><strong>Địa chỉ:</strong> Phân hiệu Trường Đại học Ngoại thương TP. Hồ Chí Minh</p>
+                <br>
+                <p><strong>Hotline:</strong> 0923 994 995</p>
+                <br>
+                <p><strong>Email:</strong> contact@duakhongcangtoidavui.com</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="ai-chat-wrapper">
+        <div id="chat-window">
+            <div class="chat-header">
+                <span>Trợ lý thông minh</span>
+                <span style="cursor:pointer; font-size: 1.8rem; line-height: 1;" onclick="toggleChat()">×</span>
+            </div>
+            <div id="chat-messages">
+                <div class="message ai">Chào bạn! Tôi là trợ lý của nhóm duakhongcangtoidavui. Tôi có thể giúp gì cho bạn?</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="user-input" placeholder="Nhập câu hỏi của bạn..." onkeypress="if(event.key === 'Enter') sendMessage()">
+                <button onclick="sendMessage()">➤</button>
+            </div>
+        </div>
+        <button id="chat-trigger" onclick="toggleChat()">💬</button>
+    </div>
+
+    <footer>
+        <p>&copy; Designed by Lê Nguyễn Bảo Hoàng (duakhongcangtoidavui)</p>
+    </footer>
+
+    <script>
+        // Dữ liệu sản phẩm để hiển thị khi bấm vào
+        const productDetails = {
+            que: {
+                title: "Quế",
+                subtitle: '"Quế" nhân phù trợ',
+                price: "75.000 VNĐ",
+                desc: "Hương quế nồng ấm mang lại cảm giác an tâm, hoài niệm và tăng cường sự tập trung trong học tập, làm việc. Phù hợp cho những tối se lạnh hoặc khi cần sự vỗ về.",
+                images: ["Image.png", "Image (1).png", "Image (2).png", "Image (4).png"] 
+            },
+            cam: {
+                title: "Cam",
+                subtitle: '"Cam" kết tỉnh',
+                price: "75.000 VNĐ",
+                desc: "Hương cam ngọt mát giúp tinh thần phấn chấn, khơi dậy năng lượng tích cực và sự cởi mở trong giao tiếp. Một người bạn đồng hành tuyệt vời cho ngày mới.",
+                images: ["Image (4).png", "Image.png", "Image (1).png", "Image (2).png"]
+            },
+            sa: {
+                title: "Sả",
+                subtitle: '"Sả" stress',
+                price: "75.000 VNĐ",
+                desc: "Mùi sả thanh khiết giúp thanh lọc không gian, giảm căng thẳng tức thì và xoa dịu những áp lực deadline. Đây là dòng sản phẩm được yêu thích nhất của team.",
+                images: ["Image (2).png", "Image (4).png", "Image.png", "Image (1).png"]
+            },
+            thong: {
+                title: "Thông",
+                subtitle: '"Thông" thoáng đầu óc',
+                price: "75.000 VNĐ",
+                desc: "Hương thông tươi mát như mang cả khu rừng vào căn phòng của bạn. Giúp làm sạch tâm trí, mang lại cảm giác tự do và gần gũi với thiên nhiên.",
+                images: ["Image (1).png", "Image (2).png", "Image (4).png", "Image.png"]
+            }
+        };
+
+        function openProduct(key) {
+            const data = productDetails[key];
+            const overlay = document.getElementById('product-detail-overlay');
+            
+            document.getElementById('detail-title').innerText = data.title;
+            document.getElementById('detail-price').innerText = data.price;
+            document.getElementById('detail-desc').innerText = data.desc;
+            
+            const mainImg = document.getElementById('main-detail-img');
+            mainImg.src = data.images[0];
+            
+            const thumbGrid = document.getElementById('thumb-detail-grid');
+            thumbGrid.innerHTML = '';
+            data.images.forEach((imgSrc, index) => {
+                const thumb = document.createElement('div');
+                thumb.className = `thumb-item ${index === 0 ? 'active' : ''}`;
+                thumb.innerHTML = `<img src="${imgSrc}" onclick="changeMainImg(this, '${imgSrc}')">`;
+                thumbGrid.appendChild(thumb);
+            });
+
+            document.getElementById('qty-value').innerText = "1";
+            const sizeBtns = document.querySelectorAll('.size-btn');
+            sizeBtns.forEach(b => b.classList.remove('active'));
+            sizeBtns[0].classList.add('active');
+            
+            overlay.style.display = 'block';
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeProductDetail() {
+            document.getElementById('product-detail-overlay').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function changeMainImg(el, src) {
+            document.getElementById('main-detail-img').src = src;
+            document.querySelectorAll('.thumb-item').forEach(t => t.classList.remove('active'));
+            el.parentElement.classList.add('active');
+        }
+
+        function selectSize(btn) {
+            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const priceDisplay = document.getElementById('detail-price');
+            const sizeLabel = btn.innerText;
+            if (sizeLabel.includes('Nhỏ')) {
+                priceDisplay.innerText = "75.000 VNĐ";
+            } else if (sizeLabel.includes('Vừa')) {
+                priceDisplay.innerText = "80.000 VNĐ";
+            } else if (sizeLabel.includes('Lớn')) {
+                priceDisplay.innerText = "85.000 VNĐ";
+            }
+        }
+
+        function changeQty(val) {
+            let current = parseInt(document.getElementById('qty-value').innerText);
+            current += val;
+            if (current < 1) current = 1;
+            document.getElementById('qty-value').innerText = current;
+        }
+
+        function toggleProcess(element) {
+            const allItems = document.querySelectorAll('.process-item');
+            const isActive = element.classList.contains('active-desc');
+            allItems.forEach(item => item.classList.remove('active-desc'));
+            if (!isActive) element.classList.add('active-desc');
+        }
+
+        function showSection(sectionId) {
+            if(window.event) window.event.preventDefault();
+            const sections = document.querySelectorAll('section');
+            sections.forEach(sec => sec.classList.remove('active'));
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) targetSection.classList.add('active');
+            const links = document.querySelectorAll('.nav-links a');
+            links.forEach(link => {
+                link.classList.remove('active-link');
+                if (link.getAttribute('href') === '#' + sectionId) link.classList.add('active-link');
+            });
+            window.scrollTo({top: 0, behavior: 'smooth'});
+            closeStoryOverlay();
+            closeProductDetail();
+        }
+
+        function toggleChat() {
+            const chatWin = document.getElementById('chat-window');
+            chatWin.style.display = (chatWin.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('user-input');
+            const messageText = input.value.trim();
+            if (!messageText) return;
+            addMessage(messageText, 'user');
+            input.value = '';
+            setTimeout(() => {
+                const aiResponse = getAIResponse(messageText);
+                addMessage(aiResponse, 'ai');
+            }, 600);
+        }
+
+        function addMessage(text, sender) {
+            const chatMessages = document.getElementById('chat-messages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${sender}`;
+            msgDiv.innerText = text;
+            chatMessages.appendChild(msgDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getAIResponse(input) {
+            const msg = input.toLowerCase();
+            // ... (Phần logic AI giữ nguyên không đổi) ...
+            if (msg === "hi" || msg === "hello" || msg.includes("chào")) return "Xin chào! Rất vui được đón tiếp bạn đến với duakhongcangtoidavui. Chúc bạn một ngày tốt lành!";
+            if (msg.includes("tạm biệt") || msg.includes("bye")) return "Tạm biệt bạn nhé! Nếu có thắc mắc cứ hỏi, mình sẽ giải đáp mọi thắc mắc nếu có thể.";
+            if (msg.includes("cảm ơn") || msg.includes("thanks")) return "Dạ không có chi ạ! Team duakhongcangtoidavui luôn sẵn lòng hỗ trợ bạn hết mình.";
+            if (msg.includes("ai đó") || msg.includes("tên gì")) return "Mình là trợ lý ảo của nhóm duakhongcangtoidavui, sẽ là người giải đáp các câu hỏi của bạn!";
+            if (msg.includes("khỏe không")) return "Mình luôn tràn đầy năng lượng như một cây nến mới được thắp sáng! Còn bạn thì sao?";
+            if (msg.includes("ftu")) return "Đúng rồi, chúng mình là những 'thần dân' FTU chính hiệu đây!";
+            if (msg.includes("địa chỉ") || msg.includes("ở đâu")) return "Chúng mình ở Phân hiệu Trường Đại học Ngoại thương TP. Hồ Chí Minh bạn nhé!";
+            if (msg.includes("giá") || msg.includes("nhiêu tiền")) return "Giá nến dao động từ 75.000 VNĐ đến 85.000 VNĐ tùy kích thước ạ.";
+            
+            return "Đó là một câu hỏi thú vị! Bạn có thể liên hệ trực tiếp với Team duakhongcangtoidavui để biết thêm chi tiết nhé.";
+        }
+
+        const FullStoryText = "Ngày xửa ngày xưa, trong một căn phòng nhỏ tràn ngập ánh sáng tại FTU, nhóm duakhongcangtoidavui đã ra đời. Chúng mình không chỉ tạo ra những cây nến, mà còn tạo ra những cung bậc cảm xúc. Mỗi mùi hương là một lời tâm tình, mỗi ánh lửa là một niềm hy vọng. Trải qua hàng ngàn giờ thử nghiệm, chúng mình đã tìm ra công thức hoàn hảo để kết nối tâm hồn con người thông qua khứu giác. Đây là hành trình của sự thấu cảm, sáng tạo và niềm đam mê không ngừng nghỉ để mang lại luồng cảm xúc vô tận cho tất cả mọi người thông qua thương hiệu duakhongcangtoidavui.";
+
+        function showStoryText() {
+            const overlay = document.getElementById('story-overlay');
+            const container = document.getElementById('story-text-container');
+            overlay.style.display = 'flex';
+            container.innerHTML = ''; 
+            const words = FullStoryText.split(' ');
+            words.forEach((word, index) => {
+                const span = document.createElement('span');
+                span.innerText = word;
+                span.className = 'word-span';
+                container.appendChild(span);
+                setTimeout(() => { span.classList.add('show'); }, index * 100); 
+            });
+        }
+
+        function closeStoryOverlay() {
+            document.getElementById('story-overlay').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
